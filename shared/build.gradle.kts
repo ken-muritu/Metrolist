@@ -366,6 +366,9 @@ kotlin {
             baseName = "Shared"
             isStatic = true
             freeCompilerArgs += "-Xadd-light-debug=enable"
+            if (buildType.name == "RELEASE") {
+                freeCompilerArgs += listOf("-Xprofile-phases", "-Xreport-perf")
+            }
         }
     }
 
